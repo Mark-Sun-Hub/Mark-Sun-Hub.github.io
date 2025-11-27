@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>My_Story on Kangzhe Sun</title>
+        <link>http://localhost:1313/categories/my_story/</link>
+        <description>Recent content in My_Story on Kangzhe Sun</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en</language>
+        <copyright>Kangzhe Sun</copyright>
+        <lastBuildDate>Wed, 09 Sep 2020 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/categories/my_story/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>About Myself</title>
+        <link>http://localhost:1313/p/test-chinese/</link>
+        <pubDate>Wed, 09 Sep 2020 00:00:00 +0000</pubDate>
+        
+        <guid>http://localhost:1313/p/test-chinese/</guid>
+        <description>&lt;img src="http://localhost:1313/helena-hertz-wWZzXlDpMog-unsplash.jpg" alt="Featured image of post About Myself" /&gt;&lt;h2 id=&#34;current-position&#34;&gt;Current Position
+&lt;/h2&gt;&lt;p&gt;I am currently a &lt;strong&gt;PhD student at The Chinese University of Hong Kong (CUHK)&lt;/strong&gt;.&lt;br&gt;
+My research focuses on &lt;strong&gt;medical robotics&lt;/strong&gt;, including haptic interfaces and tactile sensing.&lt;/p&gt;
+&lt;h2 id=&#34;education&#34;&gt;Education
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;PhD&lt;/strong&gt;: Electronic Engineering, CUHK (Medical Robotics)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bachelor&lt;/strong&gt;: Electronic and Electrical Engineering (EEE), University College London (UCL)&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;No Master&amp;rsquo;s degree (direct PhD admission)&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;research-interests&#34;&gt;Research Interests
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Medical robotics and haptic rendering&lt;/li&gt;
+&lt;li&gt;Tactile sensing and perception algorithms&lt;/li&gt;
+&lt;li&gt;Integration of piezoelectric, magnetic, and inductive sensors&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        
+    </channel>
+</rss>
