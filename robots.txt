@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mark-sun-hub.github.io/sitemap.xml
