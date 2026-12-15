@@ -5,3 +5,5 @@ Edit the profile, contact links and paper records in `_src/build.py`. Place pape
 GitHub Pages publishes the root of main. The English page, two Chinese editions, citations, sitemap and legacy redirects are generated. The stylesheet, favicon and custom 404 page are maintained directly. The former Hugo preview is preserved at commit 7c80740. Do not copy a development server build over this directory.
 
 The local WOFF2 files are the Latin subsets of Newsreader and DM Sans from Fontsource. Keep each family’s SIL Open Font License in `fonts/`. Chinese text uses system fonts. `profile.js` handles the theme, pointer-responsive contours, figure viewer and citation dialog. The profile, publication links, full-size images and citation downloads remain usable without JavaScript.
+
+`tide.js` draws the decorative SVG ribbons. Scroll position controls the wave shape, and scroll direction and speed add a temporary bend. The header button pauses both the CSS drift and the scroll response. The page respects reduced motion by default and remembers a manual pause across languages.

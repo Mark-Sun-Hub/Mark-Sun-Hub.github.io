@@ -56,6 +56,8 @@ def icon(key):
         'down': 'M10 2v11m-5-5 5 5 5-5M3 16v2h14v-2',
         'expand': 'M12 3h5v5M8 17H3v-5M3 17l5-5m4-4 5-5',
         'quote': 'M8 4Q3 6 3 12v3h5v-5H3M17 4q-5 2-5 8v3h5v-5h-5',
+        'pause': 'M7 4v12M13 4v12',
+        'play': 'M5 3l11 7-11 7Z',
         'moon': 'M17.7 12.2A8 8 0 0 1 7.8 2.3a8 8 0 1 0 9.9 9.9Z',
         'sun': 'M14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4',
         'close': 'm4 4 12 12M4 16 16 4',
@@ -106,6 +108,8 @@ def page(i):
     name, other = ('Kangzhe Sun',cnname) if i == 0 else (cnname, 'Kangzhe Sun')
     display = '<span>Kangzhe</span> <em>Sun</em>' if i == 0 else name
     secondary = other if i == 0 else 'Kangzhe <em>Sun</em>'
+    pause = t('Pause background animation','暂停背景动画','暫停背景動畫')
+    play = t('Play background animation','播放背景动画','播放背景動畫')
     theme = t('Dark mode','深色模式','深色模式')
     close = t('Close','关闭','關閉')
     copy = t('Copy BibTeX','复制 BibTeX','複製 BibTeX')
@@ -163,16 +167,34 @@ def page(i):
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>try {{ const theme=localStorage.getItem('ks-theme'); if(theme==='dark'||theme==='light') document.documentElement.dataset.theme=theme }} catch {{}}</script>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=waves1">
 <script src="/profile.js" defer></script>
+<script src="/tide.js" defer></script>
 <script type="application/ld+json">{json.dumps(data, ensure_ascii=False,indent=2)}</script>
 </head>
 <body id="about">
+<div id="tide" aria-hidden="true">
+  <svg viewBox="0 0 1000 800" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <linearGradient id="coast" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+        <stop stop-color="var(--ocean)"/>
+        <stop offset=".24" stop-color="var(--wave)"/>
+        <stop offset=".72" stop-color="var(--wave)" stop-opacity=".45"/>
+        <stop offset="1" stop-color="var(--ocean)" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g class="current"></g>
+    <g transform="rotate(180 500 400)"><g class="current"></g></g>
+  </svg>
+</div>
 <header>
   <a class="monogram" href="#about" aria-label="Kangzhe Sun">K<em>S</em><span>.</span></a>
   <nav><a href="#about">{about}</a><a href="#publications">{pubs}</a><a href="#education">{edu}</a></nav>
   <div class="languages">{languages}</div>
-  <button id="theme" aria-label="{theme}" title="{theme}" aria-pressed="false" hidden>{icon('moon')}{icon('sun')}</button>
+  <div class="settings">
+    <button id="motion" aria-label="{pause}" title="{pause}" data-pause="{pause}" data-play="{play}" hidden>{icon('pause')}{icon('play')}</button>
+    <button id="theme" aria-label="{theme}" title="{theme}" aria-pressed="false" hidden>{icon('moon')}{icon('sun')}</button>
+  </div>
 </header>
 <main>
   <section class="intro" aria-labelledby="profile">
