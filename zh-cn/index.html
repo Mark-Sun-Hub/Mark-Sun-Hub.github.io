@@ -19,7 +19,12 @@
 <meta property="og:image:alt" content="Kangzhe Sun">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const theme=localStorage.getItem('ks-theme'); if(theme==='dark'||theme==='light') document.documentElement.dataset.theme=theme } catch {}</script>
 <link rel="stylesheet" href="/style.css">
+<script src="/profile.js" defer></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -129,53 +134,92 @@
 </head>
 <body id="about">
 <header>
-  <a class="monogram" href="#about" aria-label="Kangzhe Sun">KS<span>.</span></a>
+  <a class="monogram" href="#about" aria-label="Kangzhe Sun">K<em>S</em><span>.</span></a>
   <nav><a href="#about">简介</a><a href="#publications">学术论文</a><a href="#education">教育经历</a></nav>
   <div class="languages"><a href="/" lang="en" hreflang="en" aria-label="English">EN</a> <a href="/zh-cn/" lang="zh-Hans" hreflang="zh-Hans" aria-label="简体中文" aria-current="page">简</a> <a href="/zh-hk/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁</a></div>
+  <button id="theme" aria-label="深色模式" title="深色模式" aria-pressed="false" hidden><svg class="icon moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.7 12.2A8 8 0 0 1 7.8 2.3a8 8 0 1 0 9.9 9.9Z"/></svg><svg class="icon sun" viewBox="0 0 20 20" aria-hidden="true"><path d="M14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4"/></svg></button>
 </header>
 <main>
   <section class="intro" aria-labelledby="profile">
-    <h1 id="profile">孙康哲 <span>Kangzhe Sun</span></h1>
-    <img class="portrait" src="/img/kangzhe-sun.jpg" width="460" height="460" alt="Kangzhe Sun">
-    <div class="bio"><p>我在<a href="https://www.cuhk.edu.hk/">香港中文大学</a>电子工程系攻读博士学位，本科毕业于<a href="https://www.ucl.ac.uk/">伦敦大学学院</a>电子与电气工程专业。</p><p>我的研究方向是具身智能与医疗机器人。我关注机器人如何根据触觉信息调整动作，也开发触觉传感器和力反馈装置，让操作者通过机器人探头感受组织的软硬差异。</p></div>
+    <h1 id="profile"><span class="name">孙康哲</span> <span class="other">Kangzhe <em>Sun</em></span></h1>
+    <div class="portrait">
+      <canvas aria-hidden="true" width="480" height="480"></canvas>
+      <img src="/img/kangzhe-sun.jpg" width="460" height="460" alt="Kangzhe Sun" fetchpriority="high">
+    </div>
+    <div class="bio"><p>我在<a href="https://www.cuhk.edu.hk/">香港中文大学</a>电子工程系攻读博士学位，本科毕业于<a href="https://www.ucl.ac.uk/">伦敦大学学院</a>电子与电气工程专业。</p><p>我研究<strong>具身智能</strong>与<strong>医疗机器人</strong>，关注机器人如何根据触觉调整动作。我也开发触觉传感器和力反馈装置，让操作者通过机器人探头感受组织的软硬差异。</p></div>
     <div class="contact">
       <div class="profiles"><a href="https://scholar.google.com/citations?user=g2DUvToAAAAJ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9 12 2l11 7-11 7zM5 13v5q7 6 14 0v-5l-7 5zM21 12v8h1v-9z"/></svg>Google Scholar</a>
       <a href="https://orcid.org/0009-0005-8676-5323"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path fill="white" d="M6 9h2v9H6zm4 0h4a4.5 4.5 0 0 1 0 9h-4zm2 1.6v5.8h2a2.9 2.9 0 0 0 0-5.8Z" fill-rule="evenodd"/><circle cx="7" cy="6.6" r="1.1" fill="white"/></svg>ORCID</a>
       <a href="https://github.com/Mark-Sun-Hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.3-3.9-1.3-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.6 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.5 18.3 4.8 18.3 4.8c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.3-2.7 5.3-5.3 5.6.5.4.8 1.1.8 2.2v3c0 .3.2.6.8.5A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
       <a href="https://www.linkedin.com/in/%E5%BA%B7%E5%93%B2-%E5%AD%99-1468a5318/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3"/><circle cx="6.6" cy="6.4" r="1.8" fill="white"/><path d="M5 9.5h3.2V19H5zm5.3 0h3.1v1.3a3.6 3.6 0 0 1 3.1-1.6c3 0 3.7 1.8 3.7 4.6V19H17v-4.7c0-1.2-.1-2.4-1.6-2.4s-1.9 1.2-1.9 2.4V19h-3.2Z" fill="white"/></svg>LinkedIn</a></div>
-      <div class="emails"><a href="mailto:1155252172@link.cuhk.edu.hk">1155252172@link.cuhk.edu.hk</a><a href="mailto:kangzhe.sun.22@alumni.ucl.ac.uk">kangzhe.sun.22@alumni.ucl.ac.uk</a></div>
+      <div class="emails"><svg class="icon mail" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16v12H2zM2 5l8 6 8-6"/></svg><a href="mailto:1155252172@link.cuhk.edu.hk">1155252172@link.cuhk.edu.hk</a><a href="mailto:kangzhe.sun.22@alumni.ucl.ac.uk">kangzhe.sun.22@alumni.ucl.ac.uk</a></div>
     </div>
   </section>
   <section id="publications">
-    <h2>学术论文</h2>
+    <div class="section-head"><h2>学术论文</h2><a href="/citations/kangzhe-sun.bib" download>全部 BibTeX<svg class="icon down" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 16v2h14v-2"/></svg></a></div>
 
     <article lang="zh-Hans">
-      <figure class="figure"><a href="/img/pem.png" target="_blank" rel="noopener"><img width="500" height="427" src="/img/pem.png" alt="压电电磁界面的刚度感知、映射与触觉反馈"></a><figcaption>Fig. 1 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+      <figure class="figure"><a class="zoom" aria-label="放大原图 · SmartBot" href="/img/pem.png" target="_blank" rel="noopener"><img width="500" height="427" src="/img/pem.png" alt="压电电磁界面的刚度感知、映射与触觉反馈"><span aria-hidden="true"><svg class="icon expand" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M3 17l5-5m4-4 5-5"/></svg></span></a><figcaption>Fig. 1 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
       <div>
-        <div class="venue">SmartBot <span>·</span> 2026</div>
+        <div class="venue">SmartBot <span>2026</span></div>
         <h3 lang="en"><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/smb2.70082">Piezo-Electro-Magnetic Interface With Tunable Stiffness for Bidirectional Haptic Interaction</a></h3>
-        <div class="authors" lang="en"><strong>Kangzhe Sun</strong><sup>†</sup>, Wenchao Yue<sup>†</sup>, Yongzun Yang, Hongliang Ren <span class="equal">† 共同第一作者</span></div>
+        <div class="authors" lang="en"><strong>Kangzhe Sun</strong><sup>†</sup>, <a href="https://scholar.google.com/citations?user=KheeXAMAAAAJ">Wenchao Yue</a><sup>†</sup>, Yongzun Yang, <a href="https://scholar.google.com/citations?user=rcF7N44AAAAJ">Hongliang Ren</a> <span class="equal">† 共同第一作者</span></div>
         <p>探头绘制组织的相对刚度分布图，再将刚度差异转化为操作者能感受到的力反馈，用于机器人触诊。</p>
-        <div class="actions"><span><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/smb2.70082">论文原文 ↗</a></span><span><a href="https://doi.org/10.1002/smb2.70082">DOI ↗</a></span><a download href="/citations/pem.bib">BibTeX ↓</a></div>
+        <div class="actions">
+          <span><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/smb2.70082">论文原文<svg class="icon out" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></span>
+          <span><a href="https://doi.org/10.1002/smb2.70082">DOI<svg class="icon out" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></span>
+          <button type="button" class="cite" hidden><svg class="icon quote" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4Q3 6 3 12v3h5v-5H3M17 4q-5 2-5 8v3h5v-5h-5"/></svg>引用</button>
+          <a download href="/citations/pem.bib">BibTeX<svg class="icon down" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 16v2h14v-2"/></svg></a>
+        </div>
+        <template class="citation">@article{Sun2026PEM,
+  author = {Sun, Kangzhe and Yue, Wenchao and Yang, Yongzun and Ren, Hongliang},
+  title = {{Piezo-Electro-Magnetic Interface With Tunable Stiffness for Bidirectional Haptic Interaction}},
+  journal = {SmartBot},
+  eid = {e70082},
+  year = {2026},
+  doi = {10.1002/smb2.70082},
+  url = {https://onlinelibrary.wiley.com/doi/full/10.1002/smb2.70082}
+}</template>
       </div>
     </article>
     <article lang="zh-Hans">
-      <figure class="figure"><a href="/img/needle.gif" target="_blank" rel="noopener"><img width="550" height="488" src="/img/needle.gif" alt="仿寄生蜂针式换能器与实验原型"></a><figcaption>Fig. 1 · © 2026 IEEE</figcaption></figure>
+      <figure class="figure"><a class="zoom" aria-label="放大原图 · IEEE/RSJ IROS" href="/img/needle.gif" target="_blank" rel="noopener"><img width="550" height="488" src="/img/needle.gif" alt="仿寄生蜂针式换能器与实验原型"><span aria-hidden="true"><svg class="icon expand" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M3 17l5-5m4-4 5-5"/></svg></span></a><figcaption>Fig. 1 · © 2026 IEEE</figcaption></figure>
       <div>
-        <div class="venue">IEEE/RSJ IROS <span>·</span> 2026</div>
+        <div class="venue">IEEE/RSJ IROS <span>2026</span></div>
         <h3 lang="en"><a href="https://ieeexplore.ieee.org/abstract/document/11777041/">Bio-inspired Self-Oscillating Needle Transducer with Unified In-Keyhole Sensing and Actuation Capability</a></h3>
-        <div class="authors" lang="en">Wenchao Yue<sup>†</sup>, Ruiyang Zhang<sup>†</sup>, <strong>Kangzhe Sun</strong><sup>†</sup>, Hiu Ching Cheung, Ruizhou Zhao, Yixin Zhang, Chao Xu, Wu Yuan, Hongliang Ren <span class="equal">† 共同贡献</span></div>
+        <div class="authors" lang="en"><a href="https://scholar.google.com/citations?user=KheeXAMAAAAJ">Wenchao Yue</a><sup>†</sup>, Ruiyang Zhang<sup>†</sup>, <strong>Kangzhe Sun</strong><sup>†</sup>, Hiu Ching Cheung, Ruizhou Zhao, Yixin Zhang, Chao Xu, Wu Yuan, <a href="https://scholar.google.com/citations?user=rcF7N44AAAAJ">Hongliang Ren</a> <span class="equal">† 共同贡献</span></div>
         <p>同一个压电元件既驱动针尖振动，也感知接触力。通过共振频率的变化，还能估计针在液体中的插入深度。</p>
-        <div class="actions"><span><a href="https://ieeexplore.ieee.org/abstract/document/11777041/">论文原文 ↗</a></span><span><a href="https://doi.org/10.1109/IROS61738.2026.11777041">DOI ↗</a></span><a download href="/citations/needle.bib">BibTeX ↓</a></div>
+        <div class="actions">
+          <span><a href="https://ieeexplore.ieee.org/abstract/document/11777041/">论文原文<svg class="icon out" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></span>
+          <span><a href="https://doi.org/10.1109/IROS61738.2026.11777041">DOI<svg class="icon out" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></span>
+          <button type="button" class="cite" hidden><svg class="icon quote" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4Q3 6 3 12v3h5v-5H3M17 4q-5 2-5 8v3h5v-5h-5"/></svg>引用</button>
+          <a download href="/citations/needle.bib">BibTeX<svg class="icon down" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 16v2h14v-2"/></svg></a>
+        </div>
+        <template class="citation">@inproceedings{Yue2026Needle,
+  author = {Yue, Wenchao and Zhang, Ruiyang and Sun, Kangzhe and Cheung, Hiu Ching and Zhao, Ruizhou and Zhang, Yixin and Xu, Chao and Yuan, Wu and Ren, Hongliang},
+  title = {{Bio-inspired Self-Oscillating Needle Transducer with Unified In-Keyhole Sensing and Actuation Capability}},
+  booktitle = {2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages = {10136--10143},
+  year = {2026},
+  doi = {10.1109/IROS61738.2026.11777041},
+  url = {https://ieeexplore.ieee.org/abstract/document/11777041/}
+}</template>
       </div>
     </article>
   </section>
   <section id="education">
-    <h2>教育经历</h2>
+    <div class="section-head"><h2>教育经历</h2></div>
     <div class="degree"><div><h3>香港中文大学</h3>电子工程博士在读</div><span>2025 年 9 月至今</span></div>
     <div class="degree"><div><h3>伦敦大学学院</h3>电子与电气工程学士</div><span>2022 年 9 月 – 2025 年 8 月</span></div>
   </section>
 </main>
-<footer>© 2026 Kangzhe Sun <a href="#about">回到顶部 ↑</a></footer>
+<footer>© 2026 Kangzhe Sun <a href="#about">回到顶部<svg class="icon up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6"/></svg></a></footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="dialog-head"><h3 id="viewer-title"></h3><button class="close" aria-label="关闭"><svg class="icon close" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg></button></div>
+  <img class="full-image" alt="" hidden>
+  <div class="bib" hidden><pre tabindex="0"></pre>
+    <div class="bib-foot"><button class="copy" data-done="已复制" data-manual="请手动复制下方引用"><svg class="icon copy" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h10v10H7zM4 13H3V3h10v1"/></svg>复制 BibTeX</button><span role="status"></span></div>
+  </div>
+</dialog>
 </body>
 </html>
