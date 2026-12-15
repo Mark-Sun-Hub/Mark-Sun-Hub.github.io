@@ -82,24 +82,24 @@ def page(i):
     edu = t('Education','教育经历','教育經歷')
     cuhk = t('The Chinese University of Hong Kong','香港中文大学','香港中文大學')
     ucl = t('University College London','伦敦大学学院','倫敦大學學院')
-    phd = t('PhD in Electronic Engineering','电子工程博士在读','電子工程博士在讀')
+    phd = t('PhD in Electronic Engineering (in progress)','电子工程博士在读','電子工程博士在讀')
     beng = t('BEng in Electronic and Electrical Engineering','电子与电气工程学士','電子與電氣工程學士')
     intro = t('I’m a PhD student in Electronic Engineering at <a href="https://www.cuhk.edu.hk/">The Chinese University of Hong Kong</a>. I studied Electronic and Electrical Engineering at <a href="https://www.ucl.ac.uk/">University College London</a>.',
               '我在<a href="https://www.cuhk.edu.hk/">香港中文大学</a>电子工程系攻读博士学位，本科毕业于<a href="https://www.ucl.ac.uk/">伦敦大学学院</a>电子与电气工程专业。',
               '我在<a href="https://www.cuhk.edu.hk/">香港中文大學</a>電子工程學系攻讀博士學位，本科畢業於<a href="https://www.ucl.ac.uk/">倫敦大學學院</a>電子與電氣工程專業。')
-    research = t('I build tactile sensors and haptic interfaces for medical robots. I combine piezoelectric and electromagnetic sensing with force feedback so that an operator can feel changes in tissue stiffness through a robotic probe.',
-                 '我的研究聚焦医疗机器人的触觉感知与力反馈。我将压电与电磁器件结合，让机器人探头感知组织的软硬差异，并把这种差异传递到操作者的手上。',
-                 '我的研究聚焦醫療機械人的觸覺感知與力回饋。我將壓電與電磁器件結合，讓機械人探頭感知組織的軟硬差異，並把這種差異傳遞到操作者的手上。')
-    desc = t('Kangzhe Sun (孙康哲) is a PhD student in Electronic Engineering at The Chinese University of Hong Kong. His research focuses on medical robotics, tactile sensing and haptic feedback.',
-             '孙康哲（Kangzhe Sun），香港中文大学电子工程系博士生，研究医疗机器人、触觉感知与力反馈。个人简介、学术论文及联系方式。',
-             '孫康哲（Kangzhe Sun），香港中文大學電子工程學系博士生，研究醫療機械人、觸覺感知與力回饋。個人簡介、學術論文及聯絡方式。')
-    title = t('Kangzhe Sun | Medical Robotics at CUHK','孙康哲 Kangzhe Sun | 香港中文大学医疗机器人研究','孫康哲 Kangzhe Sun | 香港中文大學醫療機械人研究')
+    research = t('I work on embodied AI and medical robotics. I’m interested in how robots can use touch to adjust their movements. I also build tactile sensors and haptic interfaces that let an operator feel changes in tissue stiffness through a robotic probe.',
+                 '我的研究方向是具身智能与医疗机器人。我关注机器人如何根据触觉信息调整动作，也开发触觉传感器和力反馈装置，让操作者通过机器人探头感受组织的软硬差异。',
+                 '我的研究方向是具身智能與醫療機械人。我關注機械人如何根據觸覺資訊調整動作，也開發觸覺感測器和力回饋裝置，讓操作者透過機械人探頭感受組織的軟硬差異。')
+    desc = t('Kangzhe Sun (孙康哲) is a PhD student in Electronic Engineering at The Chinese University of Hong Kong. His research spans embodied AI, medical robotics, tactile sensing and haptics.',
+             '孙康哲（Kangzhe Sun），香港中文大学电子工程系博士在读，研究具身智能、医疗机器人、触觉感知与力反馈。个人简介、学术论文及联系方式。',
+             '孫康哲（Kangzhe Sun），香港中文大學電子工程學系博士在讀，研究具身智能、醫療機械人、觸覺感知與力回饋。個人簡介、學術論文及聯絡方式。')
+    title = t('Kangzhe Sun | Embodied AI and Medical Robotics at CUHK','孙康哲 Kangzhe Sun | 香港中文大学具身智能与医疗机器人研究','孫康哲 Kangzhe Sun | 香港中文大學具身智能與醫療機械人研究')
     person = {'@type':'Person','@id':BASE+'#kangzhe-sun','name':'Kangzhe Sun',
               'alternateName':['孙康哲','孫康哲'],'url':BASE,'image':BASE+'img/kangzhe-sun.jpg',
               'affiliation':{'@type':'CollegeOrUniversity','name':'The Chinese University of Hong Kong'},
               'alumniOf':{'@type':'CollegeOrUniversity','name':'University College London'},
               'sameAs':[SCHOLAR,ORCID,GITHUB,LINKEDIN], 'jobTitle':'PhD Student in Electronic Engineering',
-              'knowsAbout':['Medical Robotics','Tactile Sensing','Haptic Interfaces','Piezoelectric Transducers']}
+              'knowsAbout':['Embodied AI','Medical Robotics','Tactile Sensing','Haptic Interfaces','Piezoelectric Transducers']}
     data = {'@context':'https://schema.org','@type':'ProfilePage','url':BASE+path, 'mainEntity':person,
             'hasPart':[{'@type':'ScholarlyArticle','name':p['title'],'url':p['url'],'identifier':p['doi'],
                         'author':[{'@id':person['@id']} if n==person['name'] else {'@type':'Person','name':n} for n in p['authors']]} for p in papers]}
