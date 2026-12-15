@@ -91,6 +91,7 @@ footer{margin-top:50px;border-top:1px solid var(--rule);padding:20px 0 32px;font
  #education{margin-top:36px}
 }
 @media(max-width:475px){
+ .profiles{display:grid;grid-template-columns:max-content max-content;gap:10px 25px}
  nav a:first-child{display:none}
  .figure{float:none;width:78%;margin:0 auto 16px}
  .figure img{height:auto;max-height:240px;object-fit:contain}
