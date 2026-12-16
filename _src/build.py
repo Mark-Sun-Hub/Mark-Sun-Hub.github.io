@@ -72,19 +72,28 @@ def article(p, i):
         label = f'<strong>{name}</strong>' if name == 'Kangzhe Sun' else name
         if name in COAUTHORS:
             label = f'<a href="https://scholar.google.com/citations?user={COAUTHORS[name]}">{name}</a>'
-        names.append(label + ('<sup>†</sup>' if j < p['equal'] else ''))
+        names.append(f'<span class="author">{label}</span>' + ('<sup>†</sup>' if j < p['equal'] else ''))
     note = ['Equal contribution','共同贡献','共同貢獻'][i]
     equal = f'<span class="equal">† {note}</span>' if p['equal'] else ''
     if p['key']=='pem':
         equal = '<span class="equal">† '+['Joint first authors','共同第一作者','共同第一作者'][i]+'</span>'
-    credit = 'Fig. 1 · ' + ('<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>' if p['key']=='pem' else '© 2026 IEEE')
+    credit = ('<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>' if p['key']=='pem' else '© 2026 IEEE')
+    # Small decorative pen strokes separate the figure number from the rights line.
+    flourish = {
+        'pem': 'M0 6C8 6 9 1 16 1S24 6 32 6M0 6C8 6 9 11 16 11S24 6 32 6M5 6Q16 1 27 6Q16 11 5 6',
+        'needle': 'M0 6C7 6 7 1 12 1S17 11 22 11S26 6 32 6M0 6C7 6 7 11 12 11S17 1 22 1S26 6 32 6',
+    }[p['key']]
     read = ['Paper','论文原文','論文原文'][i]
     enlarge = ['Enlarge figure', '放大原图', '放大原圖'][i]
     cite = ['Cite', '引用', '引用'][i]
     bib = (ROOT / 'citations' / (p['key']+'.bib')).read_text().strip()
     return f"""
     <article lang="{LANGS[i][0]}">
-      <figure class="figure"><a class="zoom" aria-label="{enlarge} · {p['venue']}" href="/img/{p['image']}" target="_blank" rel="noopener"><img width="{p['size'][0]}" height="{p['size'][1]}" src="/img/{p['image']}" alt="{p['alt'][i]}"><span aria-hidden="true">{icon('expand')}</span></a><figcaption>{credit}</figcaption></figure>
+      <figure class="figure"><a class="zoom" aria-label="{enlarge} · {p['venue']}" href="/img/{p['image']}" target="_blank" rel="noopener"><img width="{p['size'][0]}" height="{p['size'][1]}" src="/img/{p['image']}" alt="{p['alt'][i]}"><span aria-hidden="true">{icon('expand')}</span></a><figcaption>
+        <i>Fig. 1</i>
+        <span class="penline" aria-hidden="true"><svg width="32" height="12" viewBox="0 0 32 12"><path d="{flourish}"/></svg></span>
+        <span class="rights">{credit}</span>
+      </figcaption></figure>
       <div>
         <div class="venue">{p['venue']} <span>{p['year']}</span></div>
         <h3 lang="en"><a href="{p['url']}">{p['title']}</a></h3>
@@ -167,8 +176,8 @@ def page(i):
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>try {{ const theme=localStorage.getItem('ks-theme'); if(theme==='dark'||theme==='light') document.documentElement.dataset.theme=theme }} catch {{}}</script>
-<link rel="stylesheet" href="/style.css?v=margin2">
-<script src="/profile.js" defer></script>
+<link rel="stylesheet" href="/style.css?v=paper1">
+<script src="/profile.js?v=paper1" defer></script>
 <script src="/tide.js?v=margin2" defer></script>
 <script type="application/ld+json">{json.dumps(data, ensure_ascii=False,indent=2)}</script>
 </head>
@@ -217,6 +226,7 @@ def page(i):
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="dialog-head"><h3 id="viewer-title"></h3><button class="close" aria-label="{close}">{icon('close')}</button></div>
   <img class="full-image" alt="" hidden>
+  <div class="image-credit" hidden></div>
   <div class="bib" hidden><pre tabindex="0"></pre>
     <div class="bib-foot"><button class="copy" data-done="{copied}" data-manual="{manual}">{icon('copy')}{copy}</button><span role="status"></span></div>
   </div>

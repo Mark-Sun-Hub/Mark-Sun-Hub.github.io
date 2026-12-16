@@ -99,6 +99,7 @@ const viewer = document.querySelector('#viewer');
 if (typeof viewer.showModal === 'function') {
   const heading = viewer.querySelector('h3');
   const figure = viewer.querySelector('img');
+  const credit = viewer.querySelector('.image-credit');
   const bib = viewer.querySelector('.bib');
   const pre = bib.querySelector('pre');
   const copy = bib.querySelector('.copy');
@@ -113,6 +114,8 @@ if (typeof viewer.showModal === 'function') {
       heading.textContent = venue + ' · Fig. 1';
       figure.alt = link.querySelector('img').alt;
       figure.src = link.href;
+      credit.replaceChildren(article.querySelector('.rights').cloneNode(true));
+      credit.hidden = false;
       figure.hidden = false;
       bib.hidden = true;
       viewer.showModal();
@@ -120,6 +123,7 @@ if (typeof viewer.showModal === 'function') {
     cite.hidden = false;
     cite.addEventListener('click', () => {
       heading.textContent = venue + ' · BibTeX';
+      credit.hidden = true;
       figure.hidden = true;
       pre.textContent = article.querySelector('.citation').content.textContent.trim();
       bib.hidden = false;
